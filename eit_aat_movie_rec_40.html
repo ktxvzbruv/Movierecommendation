@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Movie Recommendations</title>
+<link href="aat.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+<style>
+  .movie-tools{max-width:1200px;margin:24px auto;padding:0 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .movie-tools input,.movie-tools select{padding:12px 14px;border:1px solid #888;border-radius:8px;font:inherit;min-width:210px;background:var(--input-bg,#fff);color:inherit}
+  .movie-tools select#genreFilter{background:#202431;color:#f5f5f5;border:1px solid #626b80;color-scheme:dark;cursor:pointer}
+  .movie-tools select#genreFilter option{background:#202431;color:#f5f5f5}
+  .movie-tools select#genreFilter:focus{outline:2px solid #f5c518;outline-offset:2px}
+  .movie-tools .results-count{font-size:.95rem;opacity:.8}
+  .movie-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding:18px;max-width:1400px;margin:auto}
+  .movie-card[hidden]{display:none!important}
+  .movie-card{min-width:0;padding:16px;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:9px}
+  .movie-card h2{font-size:1.12rem;margin:0}
+  .movie-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#222}
+  .movie-card p{margin:4px 0;line-height:1.45}
+  .movie-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+  .imdb-rating{font-weight:700;color:#171717;background:#f5c518;padding:5px 8px;border-radius:5px}
+  .genre-tag{border:1px solid currentColor;border-radius:20px;padding:4px 8px;font-size:.78rem;opacity:.85}
+  .movie-links{margin-top:auto;line-height:1.8}
+  .movie-links a{margin-right:8px}
+  .poster-fallback{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;background:linear-gradient(145deg,#202a44,#6c315b);font-weight:700;letter-spacing:.04em}
+  @media(max-width:520px){.movie-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px}.movie-card{padding:10px}.movie-card h2{font-size:.98rem}.movie-tools input,.movie-tools select{width:100%;min-width:0}}
+</style><script id="poster-fallback-script">window.posterFallback = function(img) {
+  if (!img || img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.onerror = null;
+  const title = (img.closest('.movie-card')?.querySelector('h2')?.textContent || 'Movie').replace(/\s*\(\d{4}\)\s*$/, '').trim();
+  const words = title.split(/\s+/);
+  const lines = []; let line = '';
+  words.forEach(word => { if ((line + ' ' + word).trim().length > 17 && line) { lines.push(line); line = word; } else { line = (line + ' ' + word).trim(); } });
+  if (line) lines.push(line);
+  const shown = lines.slice(0, 4).map((t, i) => `<text x="50%" y="${310 + i*58}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${i===0?37:34}" font-weight="700" fill="#fff">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</text>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b35"/><stop offset=".55" stop-color="#49315e"/><stop offset="1" stop-color="#b15a46"/></linearGradient><radialGradient id="r"><stop stop-color="#e5bd78" stop-opacity=".55"/><stop offset="1" stop-color="#e5bd78" stop-opacity="0"/></radialGradient></defs><rect width="500" height="750" fill="url(#g)"/><circle cx="250" cy="255" r="210" fill="url(#r)"/><path d="M0 560 Q120 480 250 570 T500 550 V750 H0Z" fill="#070b16" opacity=".55"/><text x="250" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="7" fill="#f4d9a5">FEATURE PRESENTATION</text>${shown}<path d="M90 650 H410" stroke="#f4d9a5" stroke-width="2" opacity=".8"/><text x="250" y="690" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="5" fill="#f4d9a5">MOVIE COLLECTION</text></svg>`;
+  img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+};</script></head>
+<body>
+<header>
+<h1>Movie Recommendations</h1>
+<p>Discover your next favourite movie!</p>
+</header>
+<main>
+<section aria-label="Search and filter movies" class="movie-tools"><input aria-label="Search movie titles" id="movieSearch" placeholder="Search movie titles..." type="search"/><select aria-label="Filter by genre" id="genreFilter"><option value="">All genres</option><option value="action">Action</option><option value="adventure">Adventure</option><option value="animation">Animation</option><option value="comedy">Comedy</option><option value="crime">Crime</option><option value="drama">Drama</option><option value="fantasy">Fantasy</option><option value="horror">Horror</option><option value="mystery">Mystery</option><option value="romance">Romance</option><option value="family">Family</option><option value="music">Music</option><option value="sci-fi">Sci-Fi</option><option value="thriller">Thriller</option><option value="war">War</option></select><span aria-live="polite" class="results-count" id="resultsCount">Showing 40 movies</span></section><div class="movie-container">
+<!-- Movie 1 -->
+<div class="movie-card" data-genres="action, sci-fi, horror">
+<h2>Godzilla Minus One (2023)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.7/10</span><span class="genre-tag">Action, Sci-Fi, Horror</span></div>
+<img alt="Godzilla Minus One Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/hkxxMIGaiCTmrEArK7J56JTKUlB.jpg"/>
+<p>
+                    In post-war Japan, a nation already devastated
+                    by World War II faces a new catastrophe when
+                    Godzilla emerges, threatening to destroy
+                    everything that remains.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt23289160/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Godzilla_Minus_One" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/godzilla-minus-one/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 2 -->
+<div class="movie-card" data-genres="animation, action, adventure">
+<h2>Spider-Man: Into the Spider-Verse (2018)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.4/10</span><span class="genre-tag">Animation, Action, Adventure</span></div>
+<img alt="Spider-Man Into the Spider-Verse Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg"/>
+<p>
+                    Teenager Miles Morales becomes Spider-Man and
+                    discovers that multiple versions of Spider-Man
+                    exist across different dimensions.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt4633694/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/spider-man-into-the-spider-verse/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 3 -->
+<div class="movie-card" data-genres="adventure, drama, sci-fi">
+<h2>Interstellar (2014)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.7/10</span><span class="genre-tag">Adventure, Drama, Sci-Fi</span></div>
+<img alt="Interstellar Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"/>
+<p>
+                    As Earth faces an environmental crisis,
+                    a former pilot joins a space expedition
+                    through a wormhole to search for a new
+                    home for humanity.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0816692/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Interstellar_(film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/interstellar/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 4 -->
+<div class="movie-card" data-genres="action, sci-fi, thriller">
+<h2>Inception (2010)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.8/10</span><span class="genre-tag">Action, Sci-Fi, Thriller</span></div>
+<img alt="Inception Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"/>
+<p>
+                    A skilled thief who steals secrets through
+                    dreams is given an unusual mission: instead
+                    of stealing an idea, he must plant one
+                    inside someone's mind.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt1375666/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Inception" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/inception/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 5 -->
+<div class="movie-card" data-genres="action, crime, drama">
+<h2>The Dark Knight (2008)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 9.1/10</span><span class="genre-tag">Action, Crime, Drama</span></div>
+<img alt="The Dark Knight Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"/>
+<p>
+                    Batman faces his greatest challenge when
+                    the Joker unleashes chaos across Gotham City,
+                    testing the limits of justice, morality
+                    and heroism.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0468569/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/The_Dark_Knight" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/the-dark-knight/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 6 -->
+<div class="movie-card" data-genres="adventure, drama, sci-fi">
+<h2>Dune (2021)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.0/10</span><span class="genre-tag">Adventure, Drama, Sci-Fi</span></div>
+<img alt="Dune Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg"/>
+<p>
+                    Paul Atreides travels to the dangerous desert
+                    planet Arrakis, where powerful forces compete
+                    for control of the universe's most valuable
+                    resource, the spice melange.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt1160419/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Dune_(2021_film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/dune-2021/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 7 -->
+<div class="movie-card" data-genres="comedy">
+<h2>Ferris Bueller’s Day Off (1986)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.8/10</span><span class="genre-tag">Comedy</span></div>
+<img alt="Ferris Bueller's Day Off Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/9LTQNCvoLsKXP0LtaKAaYVtRaQL.jpg"/>
+<p>
+                    A clever high-school student skips school for a day
+                    of adventure around Chicago, bringing his best friend
+                    and girlfriend along while trying to stay one step
+                    ahead of his parents and principal.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0091042/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Ferris_Bueller%27s_Day_Off" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/ferris-buellers-day-off/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 8 -->
+<div class="movie-card" data-genres="crime, drama, thriller">
+<h2>Sleepers (1996)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.5/10</span><span class="genre-tag">Crime, Drama, Thriller</span></div>
+<img alt="Sleepers Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://www.impawards.com/1996/posters/sleepers.jpg"/>
+<p>
+                    Four friends from Hell’s Kitchen are changed by a
+                    traumatic experience in a juvenile facility. Years
+                    later, their past returns and tests their friendship,
+                    loyalty and ideas of justice.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0117665/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Sleepers_(1996_film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/sleepers/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 9 -->
+<div class="movie-card" data-genres="drama, thriller">
+<h2>Black Swan (2010)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.0/10</span><span class="genre-tag">Drama, Thriller</span></div>
+<img alt="Black Swan Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/rH19vkjAzCZ0HIUvrgB3rowm68h.jpg"/>
+<p>
+                    A dedicated ballet dancer wins the lead role in
+                    Swan Lake, but the pressure to deliver a perfect
+                    performance begins to blur the line between
+                    ambition, rivalry and reality.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0947798/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Black_Swan_(film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/black-swan/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 10 -->
+<div class="movie-card" data-genres="crime, drama, romance">
+<h2>Fallen Angels (1995)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.5/10</span><span class="genre-tag">Crime, Drama, Romance</span></div>
+<img alt="Fallen Angels (1995) Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://www.impawards.com/intl/hong_kong/1995/posters/do_lok_tin_si.jpg"/>
+<p>
+                    Set against the neon-lit streets of Hong Kong, the
+                    lives of several lonely strangers begin to intersect
+                    as they search for connection, love and a sense of
+                    belonging in the city.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0112913/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Fallen_Angels_(1995_film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/fallen-angels/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 11 -->
+<div class="movie-card" data-genres="drama">
+<h2>Mysterious Skin (2004)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.6/10</span><span class="genre-tag">Drama</span></div>
+<img alt="Mysterious Skin Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/original/uKZEGZEvc0p1LVjUtM1zOMw3tIz.jpg"/>
+<p>
+                    A teenage hustler and a young man obsessed with alien
+                    abductions cross paths, together discovering a
+                    horrible, liberating truth.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0370986/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Mysterious_Skin" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/mysterious-skin/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<!-- Movie 12 -->
+<div class="movie-card" data-genres="action, adventure, fantasy">
+<h2>Star Wars: Episode III – Revenge of the Sith (2005)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.6/10</span><span class="genre-tag">Action, Adventure, Fantasy</span></div>
+<img alt="Star Wars: Episode III – Revenge of the Sith Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://www.impawards.com/2005/posters/star_wars_episode_three.jpg"/>
+<p>
+                    As the Clone Wars near their end, Anakin Skywalker
+                    is drawn toward the dark side, setting the stage
+                    for the fall of the Jedi and the rise of the Empire.
+                </p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0121766/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Star_Wars:_Episode_III_%E2%80%93_Revenge_of_the_Sith" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/star-wars-episode-iii-revenge-of-the-sith/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<div class="movie-card" data-genres="drama"><h2>The Shawshank Redemption (1994)</h2><img alt="The Shawshank Redemption (1994) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 9.3/10</span><span class="genre-tag">Drama</span></div><p>Two imprisoned men form a deep friendship over the years, finding hope and redemption inside a harsh prison.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0111161/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-shawshank-redemption/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="crime, drama"><h2>The Godfather (1972)</h2><img alt="The Godfather (1972) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/3bhP4HAtL7b2yW7Kz5Ff1z8q3Q2.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 9.2/10</span><span class="genre-tag">Crime, Drama</span></div><p>The aging patriarch of a powerful crime family prepares his reluctant son to take over the family business.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0068646/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-godfather/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="adventure, drama, fantasy"><h2>The Lord of the Rings: The Return of the King (2003)</h2><img alt="The Lord of the Rings: The Return of the King (2003) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 9.0/10</span><span class="genre-tag">Adventure, Drama, Fantasy</span></div><p>The final battle for Middle-earth begins as the forces of good make their stand against Sauron.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0167260/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-lord-of-the-rings-the-return-of-the-king/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="action, sci-fi"><h2>The Matrix (1999)</h2><img alt="The Matrix (1999) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.7/10</span><span class="genre-tag">Action, Sci-Fi</span></div><p>A computer hacker discovers that reality is a simulation and joins a rebellion against its controllers.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0133093/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-matrix/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, thriller"><h2>Fight Club (1999)</h2><img alt="Fight Club (1999) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.8/10</span><span class="genre-tag">Drama, Thriller</span></div><p>An insomniac office worker and a charismatic soap maker form an underground fight club that grows beyond their control.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0137523/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/fight-club/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, romance"><h2>Forrest Gump (1994)</h2><img alt="Forrest Gump (1994) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.8/10</span><span class="genre-tag">Drama, Romance</span></div><p>A kind-hearted man recounts his extraordinary life and the events he witnessed across several decades.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0109830/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/forrest-gump/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="crime, drama"><h2>Pulp Fiction (1994)</h2><img alt="Pulp Fiction (1994) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.8/10</span><span class="genre-tag">Crime, Drama</span></div><p>The lives of two hitmen, a boxer, a gangster and several other characters collide in interconnected stories.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0110912/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/pulp-fiction/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="action, adventure, drama"><h2>Gladiator (2000)</h2><img alt="Gladiator (2000) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Action, Adventure, Drama</span></div><p>A betrayed Roman general fights his way through the arena while seeking justice against the emperor.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0172495/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/gladiator/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, mystery, sci-fi"><h2>The Prestige (2006)</h2><img alt="The Prestige (2006) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/bdN3gXuIZYaJP7ftKK2sU0nPtEA.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Drama, Mystery, Sci-Fi</span></div><p>Two rival magicians become consumed by a dangerous competition to create the ultimate illusion.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0482571/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-prestige/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, thriller"><h2>Parasite (2019)</h2><img alt="Parasite (2019) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Drama, Thriller</span></div><p>A struggling family gradually becomes entangled with a wealthy household, with unexpected consequences.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt6751668/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/parasite-2019/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, music"><h2>Whiplash (2014)</h2><img alt="Whiplash (2014) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Drama, Music</span></div><p>A determined young drummer faces an intimidating instructor at an elite music conservatory.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt2582802/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/whiplash-2014/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="crime, drama, thriller"><h2>Joker (2019)</h2><img alt="Joker (2019) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.3/10</span><span class="genre-tag">Crime, Drama, Thriller</span></div><p>A struggling comedian in Gotham gradually descends into a violent and chaotic new identity.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt7286456/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/joker-2019/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="action, adventure, sci-fi"><h2>Avengers: Endgame (2019)</h2><img alt="Avengers: Endgame (2019) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.4/10</span><span class="genre-tag">Action, Adventure, Sci-Fi</span></div><p>The surviving Avengers unite for one last mission to undo the devastation caused by Thanos.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt4154796/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/avengers-endgame/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="action, adventure, drama"><h2>Dune: Part Two (2024)</h2><img alt="Dune: Part Two (2024) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Action, Adventure, Drama</span></div><p>Paul Atreides joins the Fremen and seeks revenge while confronting a destiny that could change the universe.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt15239678/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/dune-part-two/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="animation, adventure, family"><h2>Coco (2017)</h2><img alt="Coco (2017) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.4/10</span><span class="genre-tag">Animation, Adventure, Family</span></div><p>A young aspiring musician enters the Land of the Dead and uncovers the truth about his family.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt2380307/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/coco-2017/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="comedy, drama"><h2>The Breakfast Club (1985)</h2><img alt="The Breakfast Club (1985) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://www.impawards.com/1985/posters/breakfast_club.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.8/10</span><span class="genre-tag">Comedy, Drama</span></div><p>Five high-school students from different social groups spend a Saturday in detention and discover they have more in common than they expected.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0088847/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-breakfast-club/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div><div class="movie-card" data-genres="adventure, comedy, sci-fi"><h2>Back to the Future (1985)</h2><img alt="Back to the Future (1985) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/7lyBcpYB0Qt8gYhXYaEZUNlNQAv.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.5/10</span><span class="genre-tag">Adventure, Comedy, Sci-Fi</span></div><p>A teenager accidentally travels back in time and must make sure his parents meet before he can return home.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0088763/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/back-to-the-future/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, romance"><h2>Titanic (1997)</h2><img alt="Titanic (1997) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.9/10</span><span class="genre-tag">Drama, Romance</span></div><p>A young couple from different social worlds fall in love aboard the ill-fated RMS Titanic.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0120338/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/titanic-1997/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="adventure, sci-fi, thriller"><h2>Jurassic Park (1993)</h2><img alt="Jurassic Park (1993) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/b1xCNnyrPebIc7EWNZIa6jhb1Ww.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.2/10</span><span class="genre-tag">Adventure, Sci-Fi, Thriller</span></div><p>Visitors to a dinosaur theme park fight to survive when the prehistoric animals break free.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0107290/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/jurassic-park/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div><div class="movie-card" data-genres="drama, war"><h2>Saving Private Ryan (1998)</h2><img alt="Saving Private Ryan (1998) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Drama, War</span></div><p>A squad of soldiers searches behind enemy lines for a paratrooper whose brothers have been killed in action.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0120815/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/saving-private-ryan/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<div class="movie-card" data-genres="crime, drama">
+<h2>The Godfather Part II (1974)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 9.0/10</span><span class="genre-tag">Crime, Drama</span></div>
+<img alt="The Godfather Part II (1974) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://www.originalfilmart.com/cdn/shop/products/godfather_part_2_1974_original_film_art_771596cc-a132-4407-a6a6-e7a9d5c1e03b_5000x.jpg?v=1579671248"/>
+<p>The Corleone family's rise and struggles unfold across two generations in this sweeping crime saga.</p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0071562/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-godfather-part-ii/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
+<div class="movie-card" data-genres="adventure, drama, fantasy">
+<h2>The Lord of the Rings: The Fellowship of the Ring (2001)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.9/10</span><span class="genre-tag">Adventure, Drama, Fantasy</span></div>
+<img alt="The Lord of the Rings The Fellowship of the Ring poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg"/>
+<p>A young hobbit begins a perilous journey to destroy a powerful ring and prevent darkness from consuming Middle-earth.</p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0120737/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
+<div class="movie-card" data-genres="crime, drama, mystery, thriller">
+<h2>Se7en (1995)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Crime, Drama, Mystery, Thriller</span></div>
+<img alt="Se7en (1995) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://filmartgallery.com/cdn/shop/files/Seven-Vintage-Movie-Poster-Original_0a62cbf0.jpg?v=1762570962"/>
+<p>Two detectives hunt a serial killer whose crimes are inspired by the seven deadly sins.</p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0114369/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/se7en/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
+<div class="movie-card" data-genres="crime, drama, thriller, horror">
+<h2>The Silence of the Lambs (1991)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Crime, Drama, Thriller, Horror</span></div>
+<img alt="The Silence of the Lambs (1991) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://cdn.posteritati.com/blog/anatomy-of-a-movie-poster-the-work-of-dawn-baillie/assets/the-silence-of-the-lambs.jpg"/>
+<p>A young FBI trainee seeks the help of an imprisoned killer to catch another dangerous murderer.</p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0102926/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-silence-of-the-lambs/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
+<div class="movie-card" data-genres="crime, drama, fantasy">
+<h2>The Green Mile (1999)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Crime, Drama, Fantasy</span></div>
+<img alt="The Green Mile (1999) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://filmartgallery.com/cdn/shop/products/The-Green-Mile-Vintage-Movie-Poster-Original.jpg?v=1771944778&amp;width=1000"/>
+<p>A prison guard encounters a death-row inmate whose extraordinary gift changes everyone around him.</p>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0120689/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-green-mile/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
+<div class="movie-card" data-genres="animation, adventure, family, fantasy"><h2>Spirited Away (2001)</h2><img alt="Spirited Away (2001) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Animation, Adventure, Family, Fantasy</span></div><p>A young girl enters a mysterious spirit world and must find the courage to save her parents and return home.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0245429/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/spirited-away/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div><div class="movie-card" data-genres="animation, adventure, comedy, family"><h2>Toy Story (1995)</h2><img alt="Toy Story (1995) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.3/10</span><span class="genre-tag">Animation, Adventure, Comedy, Family</span></div><p>A cowboy doll feels threatened when a flashy new space-ranger toy becomes a child’s favourite.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0114709/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/toy-story/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div><div class="movie-card" data-genres="comedy, drama, sci-fi"><h2>The Truman Show (1998)</h2><img alt="The Truman Show (1998) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://pastposters.com/cdn/shop/files/truman-show-cinema-one-sheet-movie-poster-_1.jpg?v=1746702024"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.2/10</span><span class="genre-tag">Comedy, Drama, Sci-Fi</span></div><p>A cheerful man begins to suspect that his seemingly perfect life is actually a television show.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0120382/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/the-truman-show/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div></div>
+</main>
+<script>
+(function(){
+ const search=document.getElementById('movieSearch');
+ const genre=document.getElementById('genreFilter');
+ const count=document.getElementById('resultsCount');
+ const cards=[...document.querySelectorAll('.movie-card')];
+ function filterMovies(){
+   const q=search.value.trim().toLowerCase();
+   const g=genre.value.toLowerCase();
+   let visible=0;
+   cards.forEach(card=>{
+     const title=card.querySelector('h2').textContent.toLowerCase();
+     const genres=(card.dataset.genres||'').split(',').map(value=>value.trim().toLowerCase());
+     const show=title.includes(q)&&(!g||genres.includes(g));
+     card.hidden=!show;
+     if(show) visible++;
+   });
+   count.textContent='Showing '+visible+' of '+cards.length+' movies';
+ }
+ search.addEventListener('input',filterMovies);
+ genre.addEventListener('change',filterMovies);
+ filterMovies();
+})();
+</script></body>
+</html>
