@@ -46,7 +46,7 @@
 <p>Discover your next favourite movie!</p>
 </header>
 <main>
-<section aria-label="Search and filter movies" class="movie-tools"><input aria-label="Search movie titles" id="movieSearch" placeholder="Search movie titles..." type="search"/><select aria-label="Filter by genre" id="genreFilter"><option value="">All genres</option><option value="action">Action</option><option value="adventure">Adventure</option><option value="animation">Animation</option><option value="comedy">Comedy</option><option value="crime">Crime</option><option value="drama">Drama</option><option value="fantasy">Fantasy</option><option value="horror">Horror</option><option value="mystery">Mystery</option><option value="romance">Romance</option><option value="family">Family</option><option value="music">Music</option><option value="sci-fi">Sci-Fi</option><option value="thriller">Thriller</option><option value="war">War</option></select><span aria-live="polite" class="results-count" id="resultsCount">Showing 40 movies</span></section><div class="movie-container">
+<section aria-label="Search and filter movies" class="movie-tools"><input aria-label="Search movie titles" id="movieSearch" placeholder="Search movie titles..." type="search"/><select aria-label="Filter by genre" id="genreFilter"><option value="">All genres</option><option value="action">Action</option><option value="adventure">Adventure</option><option value="animation">Animation</option><option value="comedy">Comedy</option><option value="crime">Crime</option><option value="drama">Drama</option><option value="fantasy">Fantasy</option><option value="horror">Horror</option><option value="mystery">Mystery</option><option value="romance">Romance</option><option value="family">Family</option><option value="music">Music</option><option value="sci-fi">Sci-Fi</option><option value="thriller">Thriller</option><option value="war">War</option></select><span aria-live="polite" class="results-count" id="resultsCount">Showing 40 movies</span><button type="button" class="feature-btn" id="allBtn">All movies</button><button type="button" class="feature-btn" id="watchlistBtn">♡ Watchlist</button><button type="button" class="feature-btn" id="watchedBtn">✓ Watched</button><button type="button" class="feature-btn surprise-btn" id="surpriseBtn">🎲 Surprise me</button></section><div class="movie-container">
 <!-- Movie 1 -->
 <div class="movie-card" data-genres="action, sci-fi, horror">
 <h2>Godzilla Minus One (2023)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.7/10</span><span class="genre-tag">Action, Sci-Fi, Horror</span></div>
@@ -146,16 +146,15 @@
                 </p>
 <div class="movie-links"><a href="https://www.imdb.com/title/tt0947798/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Black_Swan_(film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/black-swan/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
 <!-- Movie 10 -->
-<div class="movie-card" data-genres="crime, drama, romance">
-<h2>Fallen Angels (1995)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.5/10</span><span class="genre-tag">Crime, Drama, Romance</span></div>
-<img alt="Fallen Angels (1995) Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://www.impawards.com/intl/hong_kong/1995/posters/do_lok_tin_si.jpg"/>
+<div class="movie-card" data-genres="drama, mystery, science fiction, thriller">
+<h2>The Butterfly Effect (2004)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.6/10</span><span class="genre-tag">Drama, Sci-Fi, Thriller</span></div>
+<img alt="The Butterfly Effect (2004) Poster" loading="lazy" onerror="window.posterFallback(this)" src="https://www.impawards.com/2004/posters/butterfly_effect.jpg"/>
 <p>
-                    Set against the neon-lit streets of Hong Kong, the
-                    lives of several lonely strangers begin to intersect
-                    as they search for connection, love and a sense of
-                    belonging in the city.
+                    Evan Treborn discovers he can travel back to key moments
+                    in his childhood and change the past. But every change
+                    creates unexpected consequences for the people around him.
                 </p>
-<div class="movie-links"><a href="https://www.imdb.com/title/tt0112913/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/Fallen_Angels_(1995_film)" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/fallen-angels/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
+<div class="movie-links"><a href="https://www.imdb.com/title/tt0289879/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://en.wikipedia.org/wiki/The_Butterfly_Effect" rel="noopener noreferrer" target="_blank">Wikipedia</a> <a href="https://letterboxd.com/film/the-butterfly-effect/" rel="noopener noreferrer" target="_blank">Letterboxd</a> </div></div>
 <!-- Movie 11 -->
 <div class="movie-card" data-genres="drama">
 <h2>Mysterious Skin (2004)</h2><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 7.6/10</span><span class="genre-tag">Drama</span></div>
@@ -203,29 +202,61 @@
 <p>A prison guard encounters a death-row inmate whose extraordinary gift changes everyone around him.</p>
 <div class="movie-links"><a href="https://www.imdb.com/title/tt0120689/" rel="noopener noreferrer" target="_blank">IMDb</a> <a href="https://letterboxd.com/film/the-green-mile/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div>
 <div class="movie-card" data-genres="animation, adventure, family, fantasy"><h2>Spirited Away (2001)</h2><img alt="Spirited Away (2001) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.6/10</span><span class="genre-tag">Animation, Adventure, Family, Fantasy</span></div><p>A young girl enters a mysterious spirit world and must find the courage to save her parents and return home.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0245429/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/spirited-away/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div><div class="movie-card" data-genres="animation, adventure, comedy, family"><h2>Toy Story (1995)</h2><img alt="Toy Story (1995) poster" loading="lazy" onerror="window.posterFallback(this)" src="https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.3/10</span><span class="genre-tag">Animation, Adventure, Comedy, Family</span></div><p>A cowboy doll feels threatened when a flashy new space-ranger toy becomes a child’s favourite.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0114709/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/toy-story/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div><div class="movie-card" data-genres="comedy, drama, sci-fi"><h2>The Truman Show (1998)</h2><img alt="The Truman Show (1998) theatrical poster" loading="lazy" onerror="window.posterFallback(this)" referrerpolicy="no-referrer" src="https://pastposters.com/cdn/shop/files/truman-show-cinema-one-sheet-movie-poster-_1.jpg?v=1746702024"/><div class="movie-meta"><span class="imdb-rating" title="IMDb user rating (approximate; ratings can change)">IMDb ★ 8.2/10</span><span class="genre-tag">Comedy, Drama, Sci-Fi</span></div><p>A cheerful man begins to suspect that his seemingly perfect life is actually a television show.</p><div class="movie-links"><a href="https://www.imdb.com/title/tt0120382/" rel="noopener noreferrer" target="_blank">IMDb</a><a href="https://letterboxd.com/film/the-truman-show/" rel="noopener noreferrer" target="_blank">Letterboxd</a></div></div></div>
+<div class="movie-modal" id="movieModal" aria-hidden="true"><div class="movie-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+</main>
+<style>
+.movie-tools{gap:9px}.feature-btn,.movie-action{border:1px solid #777;border-radius:8px;padding:10px 13px;background:#202431;color:#f7f7f7;font:inherit;cursor:pointer}.feature-btn:hover,.movie-action:hover{border-color:#f5c518;color:#f5c518}.feature-btn.active{background:#f5c518;color:#171717;border-color:#f5c518;font-weight:700}.surprise-btn{background:#f5c518;color:#171717;border-color:#f5c518;font-weight:700}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}.movie-action{font-size:.85rem;padding:7px 10px}.movie-action.saved{color:#f5c518;border-color:#f5c518}.movie-card.is-watched{outline:2px solid #3c9b73}.movie-card.is-watched:after{content:'✓ WATCHED';color:#3c9b73;font-size:.75rem;font-weight:800;letter-spacing:.08em}.movie-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;padding:20px;align-items:center;justify-content:center}.movie-modal.open{display:flex}.movie-modal-panel{position:relative;max-width:650px;width:100%;max-height:85vh;overflow:auto;background:#171b27;color:#f5f5f5;border:1px solid #555;border-radius:16px;padding:25px;box-shadow:0 20px 70px #000}.movie-modal-panel h2{margin-top:0;padding-right:30px}.modal-close{position:absolute;right:13px;top:8px;border:0;background:none;color:#fff;font-size:2rem;cursor:pointer}.movie-modal-panel img{float:left;width:130px;max-height:195px;object-fit:cover;border-radius:8px;margin:0 18px 12px 0}.modal-meta{color:#f5c518;font-weight:700;margin:8px 0}.empty-state{grid-column:1/-1;text-align:center;padding:40px 15px;opacity:.8}@media(max-width:600px){.movie-tools{padding:0 10px}.feature-btn{flex:1}.movie-modal-panel{padding:20px}.movie-modal-panel img{width:105px}}
+</style>
 </main>
 <script>
 (function(){
- const search=document.getElementById('movieSearch');
- const genre=document.getElementById('genreFilter');
- const count=document.getElementById('resultsCount');
- const cards=[...document.querySelectorAll('.movie-card')];
- function filterMovies(){
-   const q=search.value.trim().toLowerCase();
-   const g=genre.value.toLowerCase();
-   let visible=0;
+ const search=document.getElementById('movieSearch'), genre=document.getElementById('genreFilter'), count=document.getElementById('resultsCount');
+ const container=document.querySelector('.movie-container'), cards=[...document.querySelectorAll('.movie-card')];
+ const watchlist=new Set(JSON.parse(localStorage.getItem('movieWatchlist40')||'[]'));
+ const watched=new Set(JSON.parse(localStorage.getItem('movieWatched40')||'[]'));
+ let mode='all';
+ const titleOf=c=>c.querySelector('h2')?.textContent.trim()||'Movie';
+ const persist=()=>{localStorage.setItem('movieWatchlist40',JSON.stringify([...watchlist]));localStorage.setItem('movieWatched40',JSON.stringify([...watched]));};
+ const modal=document.getElementById('movieModal'), modalContent=document.getElementById('modalContent');
+ function openDetails(card){
+   const title=titleOf(card), img=card.querySelector('img'), desc=card.querySelector('p'), meta=card.querySelector('.movie-meta'), links=card.querySelector('.movie-links');
+   modalContent.innerHTML='';
+   const h=document.createElement('h2');h.id='modalTitle';h.textContent=title;modalContent.append(h);
+   if(img){const clone=img.cloneNode();clone.loading='eager';modalContent.append(clone);}
+   if(meta){const m=document.createElement('div');m.className='modal-meta';m.textContent=meta.innerText;modalContent.append(m);}
+   if(desc){const d=document.createElement('p');d.textContent=desc.innerText;modalContent.append(d);}
+   if(links){const l=document.createElement('p');l.innerHTML=links.innerHTML;modalContent.append(l);}
+   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.getElementById('modalClose').focus();
+ }
+ function render(){
+   const q=search.value.trim().toLowerCase(), g=genre.value.toLowerCase();let visible=0;
    cards.forEach(card=>{
-     const title=card.querySelector('h2').textContent.toLowerCase();
-     const genres=(card.dataset.genres||'').split(',').map(value=>value.trim().toLowerCase());
-     const show=title.includes(q)&&(!g||genres.includes(g));
-     card.hidden=!show;
-     if(show) visible++;
+     const title=titleOf(card).toLowerCase(), genres=(card.dataset.genres||'').split(',').map(v=>v.trim().toLowerCase());
+     const name=titleOf(card), inMode=mode==='watchlist'?watchlist.has(name):mode==='watched'?watched.has(name):true;
+     const show=title.includes(q)&&(!g||genres.includes(g))&&inMode;card.hidden=!show;if(show)visible++;
+     card.classList.toggle('is-watched',watched.has(name));
+     const save=card.querySelector('.save-movie');if(save){save.classList.toggle('saved',watchlist.has(name));save.textContent=watchlist.has(name)?'♥ Saved':'♡ Watchlist';}
+     const seen=card.querySelector('.watched-movie');if(seen){seen.classList.toggle('saved',watched.has(name));seen.textContent=watched.has(name)?'✓ Watched':'＋ Watched';}
    });
    count.textContent='Showing '+visible+' of '+cards.length+' movies';
+   let empty=container.querySelector('.empty-state');if(!visible){if(!empty){empty=document.createElement('p');empty.className='empty-state';container.append(empty);}empty.textContent=mode==='watchlist'?'Your watchlist is empty. Save movies you want to watch.':mode==='watched'?'No watched movies yet. Mark a movie as watched when you finish it.':'No movies match your search.';}else if(empty)empty.remove();
+   document.getElementById('allBtn').classList.toggle('active',mode==='all');document.getElementById('watchlistBtn').classList.toggle('active',mode==='watchlist');document.getElementById('watchedBtn').classList.toggle('active',mode==='watched');
  }
- search.addEventListener('input',filterMovies);
- genre.addEventListener('change',filterMovies);
- filterMovies();
+ cards.forEach(card=>{
+   const name=titleOf(card), actions=document.createElement('div');actions.className='card-actions';
+   const details=document.createElement('button');details.className='movie-action';details.textContent='Movie details';details.addEventListener('click',()=>openDetails(card));
+   const save=document.createElement('button');save.type='button';save.className='movie-action save-movie';save.addEventListener('click',()=>{watchlist.has(name)?watchlist.delete(name):watchlist.add(name);persist();render();});
+   const seen=document.createElement('button');seen.type='button';seen.className='movie-action watched-movie';seen.addEventListener('click',()=>{watched.has(name)?watched.delete(name):watched.add(name);persist();render();});
+   actions.append(details,save,seen);const links=card.querySelector('.movie-links');card.insertBefore(actions,links||null);
+ });
+ search.addEventListener('input',render);genre.addEventListener('change',render);
+ document.getElementById('allBtn').addEventListener('click',()=>{mode='all';render();});
+ document.getElementById('watchlistBtn').addEventListener('click',()=>{mode='watchlist';render();});
+ document.getElementById('watchedBtn').addEventListener('click',()=>{mode='watched';render();});
+ document.getElementById('surpriseBtn').addEventListener('click',()=>{const eligible=cards.filter(c=>!c.hidden);if(!eligible.length)return;const pick=eligible[Math.floor(Math.random()*eligible.length)];openDetails(pick);});
+ const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');};
+ document.getElementById('modalClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ render();
 })();
 </script></body>
 </html>
